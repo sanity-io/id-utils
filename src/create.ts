@@ -198,7 +198,8 @@ function toVariantIdList(
 }
 
 function generateId(input?: string) {
-  return input ? makeSafe(input) : uuid()
+  const generated = input ? makeSafe(input) : ''
+  return generated || uuid()
 }
 
 function makeSafe(input: string) {
