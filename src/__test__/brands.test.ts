@@ -96,6 +96,11 @@ test('VersionId()', () => {
   expect(() => VersionId('versions.baz')).toThrowErrorMatchingInlineSnapshot(
     `[Error: Not a valid version ID: "versions.baz" – missing document ID in versions.bundle.[ID]]`,
   )
+  expect(() =>
+    VersionId('versions.some-bundle.'),
+  ).toThrowErrorMatchingInlineSnapshot(
+    `[Error: Not a valid version ID: "versions.some-bundle." – missing document ID in versions.bundle.[ID]]`,
+  )
 
   expect(() =>
     VersionId('versions.ın˝valıd.foo'),
