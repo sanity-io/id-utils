@@ -165,7 +165,7 @@ function validateVersionId(id: string) {
       `Not a valid version ID: "${id}" – VERSION must match the ${VALID_ID} RegExp in versions.[VERSION].id`,
     )
   }
-  if (documentId.length === 0) {
+  if (!documentId.join('.')) {
     throw new Error(
       `Not a valid version ID: "${id}" – missing document ID in versions.bundle.[ID]`,
     )
