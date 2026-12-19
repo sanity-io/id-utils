@@ -47,6 +47,23 @@ test('create without input creates a uuid', () => {
   )
 })
 
+test('create with input that has no safe characters falls back to a uuid', () => {
+  for (const input of ['日本語の記事', 'Привет', 'Ωμέγα', '---']) {
+    expect(createPublishedId(input)).toMatch(
+      /^\w{8}-\w{4}-\w{4}-\w{4}-\w{12}$/,
+    )
+    expect(createDraftId(input)).toMatch(
+      /^drafts\.\w{8}-\w{4}-\w{4}-\w{4}-\w{12}$/,
+    )
+    expect(createVersionId('xyz', input)).toMatch(
+      /^versions\.xyz\.\w{8}-\w{4}-\w{4}-\w{4}-\w{12}$/,
+    )
+    expect(createVariantDefinitionId(input)).toMatch(
+      /^_\.variants\.\w{8}-\w{4}-\w{4}-\w{4}-\w{12}$/,
+    )
+  }
+})
+
 test('create variant version id', async () => {
   expect(
     await createVariantVersionId({
