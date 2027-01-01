@@ -90,7 +90,7 @@
     "typescript-eslint": "^8.74.0",
     "vitest": "^4.0.0"
   },
-  "packageManager": "pnpm@9.12.3",
+  "packageManager": "pnpm@9.15.9",
   "engines": {
     "node": ">=22"
   },
